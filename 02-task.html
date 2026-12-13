@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    Радиус: <input id="radius" type="number"> <br />
+    Высота: <input id="height" type="number"> <br />
+    <button id="calc-btn">Вычислить объем</button>
+    <p id="result"></p>
+
+    <script>
+        /*
+        Задание:
+        Напишите сценарий, который вычисляет объем цилиндра по параметрам, которые вводит пользователь.
+        Для расчета используйте формулу - V=π * r в квадрате * h
+        Разместите на странице два поля ввода - первое для радиуса цилиндра, второе для высоты цилиндра.
+        Объем цилиндра выведите в тело страницы.
+        */
+        let radius = document.querySelector("#radius");
+        let height = document.querySelector("#height");
+        let calcBtn = document.querySelector("#calc-btn");
+        let result = document.querySelector("#result");
+
+        calcBtn.addEventListener("click", function () {
+            let r = Number(radius.value);
+            let h = Number(height.value);
+
+            if (r <= 0 || h <= 0) {
+                result.innerText = "Введите радиус и высоту больше нуля";
+                return;
+            }
+
+            let volume = Math.PI * r * r * h;
+            result.innerText = "Объем цилиндра: " + volume;
+        });
+    </script>
+</body>
+
+</html>
